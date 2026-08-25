@@ -6,9 +6,9 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-mongoose.connect("mongodb://127.0.0.1:27017/demo").then(() => {
+mongoose.connect("mongodb://127.0.0.1:27017/mongo1").then(() => {
     console.log("Connected")
-}).catch(() => {
+}).catch((err) => {
     console.log(err)
 });
 
@@ -33,7 +33,7 @@ app.get("/add", async (req, res) => {
     });
     await bookdata.save();
     res.json({
-        msg : "added successfully",
+        msg : "added",
         data : bookdata
     });
 });
